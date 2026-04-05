@@ -29,9 +29,96 @@
             color: #e2e8f0;
         }
 
-        .container {
-            max-width: 1100px;
+        /* LAYOUT DE DUAS COLUNAS */
+        .simulado-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1400px;
             margin: 0 auto;
+        }
+        .simulado-content {
+            flex: 2;
+            min-width: 260px;
+        }
+        .pdf-sidebar {
+            flex: 1;
+            min-width: 280px;
+            position: sticky;
+            top: 20px;
+            align-self: flex-start;
+            background: #f8fafc;
+            border-radius: 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            height: calc(100vh - 40px);
+            overflow-y: auto;
+            transition: all 0.3s;
+        }
+        body.dark .pdf-sidebar {
+            background: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+        .pdf-sidebar iframe {
+            width: 100%;
+            height: calc(100% - 40px);
+            border: none;
+            border-radius: 12px;
+            background: white;
+        }
+        .pdf-sidebar h3 {
+            font-size: 1rem;
+            margin: 0 0 10px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #3b82f6;
+            display: inline-block;
+        }
+        .pdf-toggle-btn {
+            display: none;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        /* Responsivo: em telas menores, o PDF vira um drawer expansível */
+        @media (max-width: 900px) {
+            .simulado-wrapper {
+                flex-direction: column;
+            }
+            .pdf-sidebar {
+                position: relative;
+                top: 0;
+                height: auto;
+                max-height: 400px;
+                transition: max-height 0.3s ease;
+            }
+            .pdf-sidebar.collapsed {
+                max-height: 60px;
+                overflow: hidden;
+                padding-bottom: 0;
+            }
+            .pdf-sidebar.collapsed iframe {
+                display: none;
+            }
+            .pdf-sidebar.collapsed h3 {
+                margin-bottom: 0;
+            }
+            .pdf-toggle-btn {
+                display: block;
+            }
+        }
+
+        /* Estilos originais do simulador (mantidos integralmente) */
+        .container {
+            max-width: 100%;
+            margin: 0;
             background: inherit;
         }
 
@@ -228,6 +315,22 @@
     </style>
 </head>
 <body class="light">
+
+<!-- ESTRUTURA DE DUAS COLUNAS (SIMULADOR + PDF) -->
+<div class="simulado-wrapper">
+    <div class="simulado-content">
+        <!-- O conteúdo original do simulador será movido para cá via JavaScript -->
+    </div>
+    <div class="pdf-sidebar" id="pdfSidebar">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>📑 Código de Ética (íntegra)</h3>
+            <button class="pdf-toggle-btn" id="pdfToggleBtn" style="width: auto; padding: 4px 12px; margin: 0;">📖 Expandir</button>
+        </div>
+        <iframe id="pdfFrame" src="codigo_de_etica_parlamentar_da_ale.pdf" title="Código de Ética Parlamentar - ALE/RR"></iframe>
+    </div>
+</div>
+
+<!-- CONTEÚDO ORIGINAL DO SIMULADOR (será movido dinamicamente para .simulado-content) -->
 <div class="container">
     <div class="sim-header">
         <h1>📘 Código de Ética Parlamentar – ALE/RR (Res. 029/95)</h1>
@@ -486,6 +589,43 @@
 
     renderQuestions();
     updateScore();
+
+    // ========== MOVER O CONTEÚDO ORIGINAL PARA A COLUNA ESQUERDA ==========
+    (function moveContainerToLeftColumn() {
+        const container = document.querySelector('.container');
+        const leftColumn = document.querySelector('.simulado-content');
+        if (container && leftColumn && !leftColumn.contains(container)) {
+            leftColumn.appendChild(container);
+            // Ajusta estilos do container para ficar 100% dentro da coluna
+            container.style.maxWidth = '100%';
+            container.style.margin = '0';
+            container.style.padding = '0';
+        }
+    })();
+
+    // ========== TOGGLE DO PDF EM DISPOSITIVOS MÓVEIS ==========
+    const pdfSidebar = document.getElementById('pdfSidebar');
+    const pdfToggleBtn = document.getElementById('pdfToggleBtn');
+    if (pdfToggleBtn) {
+        pdfToggleBtn.addEventListener('click', () => {
+            pdfSidebar.classList.toggle('collapsed');
+            pdfToggleBtn.textContent = pdfSidebar.classList.contains('collapsed') ? '📖 Expandir PDF' : '📄 Recolher';
+        });
+        if (window.innerWidth <= 900) {
+            pdfSidebar.classList.add('collapsed');
+            pdfToggleBtn.textContent = '📖 Expandir PDF';
+        }
+        window.addEventListener('resize', () => {
+            if (window.innerWidth <= 900) {
+                if (!pdfSidebar.classList.contains('collapsed')) return;
+                pdfSidebar.classList.add('collapsed');
+                pdfToggleBtn.textContent = '📖 Expandir PDF';
+            } else {
+                pdfSidebar.classList.remove('collapsed');
+                pdfToggleBtn.textContent = '📄 Recolher';
+            }
+        });
+    }
 </script>
 </body>
 </html>
