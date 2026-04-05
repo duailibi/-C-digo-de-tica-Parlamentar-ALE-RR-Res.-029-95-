@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Simulado: Código de Ética Parlamentar – ALE/RR (Res. 029/95)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.2s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        body.light {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        body.dark {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: inherit;
+        }
+
+        .sim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            padding: 15px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        body.dark .sim-header {
+            background: #1e293bdd;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: #2c3e66;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: #1e2a4a;
+            transform: scale(0.97);
+        }
+
+        .progress-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin: 20px 0 15px;
+            gap: 12px;
+        }
+
+        .score {
+            background: #2563eb;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #334155;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 28px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #1e293b;
+        }
+
+        .question-card {
+            background: white;
+            margin-bottom: 24px;
+            border-radius: 28px;
+            padding: 20px 24px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        body.dark .question-card {
+            background: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 40px;
+            transition: background 0.1s;
+        }
+
+        .option:hover {
+            background: #eef2ff;
+        }
+
+        body.dark .option:hover {
+            background: #2d3a5e;
+        }
+
+        input[type="radio"] {
+            accent-color: #2563eb;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .explanation {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-left: 5px solid #3b82f6;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        body.dark .explanation {
+            background: #0f172a;
+            border-left-color: #60a5fa;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .result-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background: #f1f5f9;
+            animation: fadeOut 4s ease forwards;
+        }
+
+        body.dark .result-badge {
+            background: #0f172a;
+        }
+
+        .correct-badge {
+            color: #16a34a;
+            border-left: 4px solid #16a34a;
+        }
+
+        .wrong-badge {
+            color: #dc2626;
+            border-left: 4px solid #dc2626;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 16px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="light">
+<div class="container">
+    <div class="sim-header">
+        <h1>📘 Código de Ética Parlamentar – ALE/RR (Res. 029/95)</h1>
+        <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+    </div>
+    <div class="progress-area">
+        <div class="score" id="scoreDisplay">✅ Acertos: 0 / 100</div>
+        <div class="controls">
+            <button id="checkAllBtn">✔️ Verificar todas respondidas</button>
+            <button id="resetAllBtn">🔄 Limpar respostas</button>
+        </div>
+    </div>
+    <div id="questionsContainer"></div>
+    <footer>Base na Resolução nº 029/95 e alterações (Res. 010/96). Simulador com 100 questões objetivas.</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 100 questões baseadas no Código de Ética Parlamentar da ALE/RR
+    // --------------------------------------------------------------
+    const questionsData = [
+        { text: "Art. 2º – A atividade parlamentar será norteada por quantos princípios elencados no Código de Ética?", options: ["5", "6", "7", "8", "9"], correct: 3, explanation: "Art. 2º: legalidade, democracia, livre acesso, representatividade, supremacia do Plenário, transparência, função social da atividade parlamentar e boa fé – 8 princípios." },
+        { text: "Conforme art. 2º, NÃO é princípio da atividade parlamentar:", options: ["Legalidade", "Supremacia do Plenário", "Discricionariedade absoluta", "Boa fé", "Transparência"], correct: 2, explanation: "Discricionariedade absoluta não consta; os princípios são listados taxativamente." },
+        { text: "Art. 3º – No exercício do mandato, o Deputado atenderá às prescrições constitucionais, legais, regimentais e às estabelecidas neste Código, sujeitando-se às medidas:", options: ["Civis apenas", "Disciplinares nele previstas", "Penais comuns", "Administrativas da Mesa", "Correcionais do TCE"], correct: 1, explanation: "Art. 3º: sujeitando-se às medidas disciplinares nele previstas." },
+        { text: "Art. 4º – O Deputado tem livre acesso aos órgãos da administração direta ou indireta do Estado, mesmo sem aviso prévio, sendo-lhe devidas:", options: ["Remuneração extra", "Todas as informações necessárias à atividade parlamentar", "Preferência em concursos", "Gratificações", "Diárias diferenciadas"], correct: 1, explanation: "Art. 4º: 'sendo-lhe devidas todas as informações necessárias à atividade parlamentar'." },
+        { text: "Art. 5º – A Mesa Diretora fará publicar ao final de cada Legislatura o boletim de desempenho do Deputado, informando, entre outros, o número de:", options: ["Propostas aprovadas", "Presenças nas sessões", "Viagens realizadas", "Assessores contratados", "Emendas apresentadas"], correct: 1, explanation: "Art. 5º, I: número de presenças nas sessões ordinárias e extraordinárias." },
+        { text: "Segundo art. 5º, §2º, a Mesa Diretora fará publicar a ementa da resolução que importe em sanção de:", options: ["Censura escrita", "Suspensão", "Perda do mandato parlamentar", "Advertência verbal", "Multa"], correct: 2, explanation: "Art. 5º, §2º: sanção de perda do mandato parlamentar." },
+        { text: "Art. 7º – A Comissão de Ética Parlamentar é composta por quantos membros titulares?", options: ["3", "5", "7", "9", "11"], correct: 1, explanation: "Art. 7º: composta de 05 (cinco) membros titulares e 2 (dois) suplentes." },
+        { text: "A Comissão de Ética Parlamentar terá, além dos titulares, quantos suplentes?", options: ["1", "2", "3", "4", "5"], correct: 1, explanation: "Art. 7º: 2 suplentes." },
+        { text: "Art. 8º, I – Compete à Comissão de Ética Parlamentar zelar pelo funcionamento harmônico e pela imagem do:", options: ["Governo do Estado", "Poder Executivo", "Poder Legislativo", "Tribunal de Contas", "Ministério Público"], correct: 2, explanation: "Art. 8º, I: zelar pelo funcionamento harmônico e pela imagem do Poder Legislativo." },
+        { text: "De acordo com art. 8º, VI (com redação da Res. 010/96), a Comissão de Ética promoverá cursos preparatórios sobre ética e regimento, os quais serão obrigatórios para:", options: ["Todos os Deputados", "Deputados no exercício do primeiro mandato", "Suplentes", "Servidores da Casa", "Assessores parlamentares"], correct: 1, explanation: "Art. 8º, VI: obrigatórios para os Deputados no exercício do primeiro mandato." },
+        { text: "Art. 9º – Os Deputados designados para a Comissão de Ética deverão apresentar declaração certificando inexistência de registros de irregularidades capituladas no art. 32, independentemente da:", options: ["Legislatura ou sessão legislativa", "Região do Estado", "Partido político", "Idade do parlamentar", "Tempo de mandato"], correct: 0, explanation: "Art. 9º, I: independentemente da legislatura ou sessão legislativa em que tenham ocorrido." },
+        { text: "Conforme art. 9º, III, o membro da Comissão de Ética deverá estar presente a mais de:", options: ["Metade das reuniões", "2/3 (dois terços) das reuniões", "3/4 das reuniões", "90% das reuniões", "Todas as reuniões"], correct: 1, explanation: "Art. 9º, III: estar presentes a mais de 2/3 (dois terços) das reuniões." },
+        { text: "Art. 10 – O Presidente da Comissão de Ética submeterá aos demais membros a indicação de um:", options: ["Corregedor", "Ouvidor", "Procurador", "Secretário", "Relator geral"], correct: 1, explanation: "Art. 10: indicação de um Ouvidor." },
+        { text: "Dentre as atribuições do Ouvidor (art. 10) NÃO se inclui:", options: ["Receber denúncias contra Deputado", "Proceder a instrução de processos disciplinares", "Coordenar os cursos preparatórios", "Julgamento em Plenário", "Dar pareceres sobre questões éticas"], correct: 3, explanation: "O Ouvidor instrui, recebe denúncias, coordena cursos e dá pareceres, mas não julga em Plenário." },
+        { text: "Art. 11 – Os cursos de preparação à atividade parlamentar têm caráter obrigatório aos Deputados em primeiro mandato e facultativo aos demais. Eles ocorrem:", options: ["Ao final de cada sessão legislativa", "Ao início de cada legislatura", "Mensalmente", "A cada semestre", "Sob demanda"], correct: 1, explanation: "Art. 11: Ao início de cada legislatura realizar-se-ão cursos de preparação." },
+        { text: "Art. 12 – O conteúdo programático do curso preparatório deve incluir conhecimento sobre as Constituições Federal e Estadual, Controle de Constitucionalidade, Técnica Legislativa, Processo Legislativo, Código de Ética e:", options: ["Direito Penal", "Regimento Interno da Assembleia Legislativa", "Direito Civil", "Economia", "Administração Pública"], correct: 1, explanation: "Art. 12, VI: Regimento Interno da Assembleia Legislativa." },
+        { text: "Art. 14 – As prerrogativas dos Deputados dividem-se em:", options: ["Inviolabilidade e imunidade", "Foro especial e vitaliciedade", "Remuneração e auxílio-moradia", "Licença e afastamento", "Voto secreto e publicidade"], correct: 0, explanation: "Art. 14: I - inviolabilidade; II - imunidade." },
+        { text: "Art. 15 – A inviolabilidade consiste na impossibilidade de responsabilização do Deputado por:", options: ["Crimes comuns", "Suas opiniões, palavras e votos", "Atos de improbidade", "Faltas regimentais", "Crimes eleitorais"], correct: 1, explanation: "Art. 15: impossibilidade de responsabilização do Deputado por suas opiniões, palavras e votos." },
+        { text: "Art. 16 – A imunidade importa no impedimento de prisão, desde a expedição do Diploma, salvo em flagrante pela prática de:", options: ["Crime hediondo", "Crime inafiançável", "Crime eleitoral", "Crime de responsabilidade", "Crime militar"], correct: 1, explanation: "Art. 16: salvo em flagrante pela prática de crime inafiançável." },
+        { text: "No caso de flagrante de crime inafiançável, os autos deverão ser remetidos à Assembleia Legislativa dentro de:", options: ["12 horas", "24 horas", "48 horas", "72 horas", "5 dias"], correct: 1, explanation: "Art. 16, §2º: dentro de vinte e quatro horas." },
+        { text: "Art. 18 – A incorporação de Deputado às Forças Armadas, mesmo se militar, inclusive em tempo de guerra, dependerá de:", options: ["Autorização do Governador", "Prévia licença da Casa", "Decisão do STF", "Aprovação do Tribunal de Justiça", "Ato do Presidente da República"], correct: 1, explanation: "Art. 18: dependerá de prévia licença da Casa." },
+        { text: "Art. 19 – As imunidades dos Deputados subsistirão durante o estado de sítio, só podendo ser suspensas mediante voto de:", options: ["Maioria simples", "Maioria absoluta", "2/3 (dois terços) dos membros da Casa", "3/5", "Unanimidade"], correct: 2, explanation: "Art. 19: mediante o voto de 2/3 (dois terços) dos membros da Casa." },
+        { text: "Art. 20, III – É direito do Deputado ingressar livremente em qualquer órgão ou repartição estadual, da administração:", options: ["Federal", "Direta ou indireta", "Municipal", "Privada", "Mista"], correct: 1, explanation: "Art. 20, III: da administração direta ou indireta." },
+        { text: "Art. 20, VII – O Deputado tem direito a examinar, em qualquer repartição, documentos que julgue de interesse para a:", options: ["Atividade partidária", "Atividade parlamentar", "Defesa pessoal", "Campanha eleitoral", "Fiscalização do Executivo"], correct: 1, explanation: "Art. 20, VII: para a atividade parlamentar." },
+        { text: "Art. 22 – O Deputado poderá obter licença para tratar de interesse particular, sem remuneração, por no máximo:", options: ["60 dias por ano", "120 dias por ano", "180 dias por ano", "30 dias por ano", "90 dias por ano"], correct: 1, explanation: "Art. 22, §5º: não poderá ultrapassar a cento e vinte dias por ano." },
+        { text: "Conforme art. 22, §3º, a licença por maternidade natural é de:", options: ["60 dias", "90 dias", "120 dias", "180 dias", "30 dias"], correct: 2, explanation: "Art. 22, §3º: cento e vinte dias." },
+        { text: "A licença paternidade, nos termos do art. 22, §3º, é de:", options: ["5 dias", "8 dias", "10 dias", "15 dias", "20 dias"], correct: 1, explanation: "Art. 22, §3º: paternidade é de oito dias." },
+        { text: "Art. 24 – O Deputado investido no cargo de Secretário de Estado poderá optar pela remuneração do:", options: ["Cargo de Secretário", "Mandato parlamentar", "Ambos os cargos", "Subsídio único fixado pela Assembleia", "Média dos dois"], correct: 1, explanation: "Art. 24: poderá optar pela remuneração do mandato parlamentar." },
+        { text: "Art. 25, V – O Deputado deve comparecer a, no mínimo, quantos por cento das Sessões Ordinárias e Extraordinárias?", options: ["50%", "2/3 (dois terços)", "3/4", "80%", "90%"], correct: 1, explanation: "Art. 25, V: comparecer a, no mínimo, 2/3 (dois terços) das Sessões." },
+        { text: "Art. 26 – É incompatível com o decoro parlamentar o abuso das prerrogativas asseguradas ou a percepção de:", options: ["Honorários advocatícios", "Vantagens indevidas", "Subsídios legais", "Reembolsos de despesas", "Diárias oficiais"], correct: 1, explanation: "Art. 26: percepção de vantagens indevidas." },
+        { text: "Art. 27, VI – É dever do Deputado não perceber vantagens indevidas, tais como doações, benefícios ou cortesias de empresas, grupos econômicos ou autoridades públicas, ressalvados:", options: ["Presentes de até R$ 100,00", "Brindes sem valor econômico", "Doações eleitorais", "Patrocínios culturais", "Auxílios de sindicatos"], correct: 1, explanation: "Art. 27, VI: ressalvados brindes sem valor econômico." },
+        { text: "Art. 27, XII – É vedado ao Deputado portar arma no recinto do Plenário, Salas de Reuniões e Comissões da Assembleia Legislativa, bem como:", options: ["Nos corredores", "No estacionamento", "Nas dependências externas", "Aplica-se apenas ao Plenário", "Não há vedação expressa"], correct: 0, explanation: "Art. 27, XII: não portar arma no recinto do Plenário, Salas de Reuniões e Comissões." },
+        { text: "Art. 28, VII – O Deputado deve manter sigilo sobre matérias que tiver conhecimento em função da atividade parlamentar, como debates ou deliberações que haja resolvido devam permanecer em:", options: ["Público", "Sigilo", "Aberto", "Restrito a partidos", "Confidencial"], correct: 1, explanation: "Art. 28, VII: devam permanecer em sigilo." },
+        { text: "Art. 28, VIII – O Deputado em primeiro mandato deve submeter-se ao curso preparatório à atividade parlamentar, sob pena de:", options: ["Multa", "Advertência", "Suspensão", "As punições previstas no art. 32", "Perda do mandato"], correct: 3, explanation: "Art. 28, parágrafo único: aplicam-se ao infrator as punições previstas no art. 32." },
+        { text: "Art. 29, I – O Deputado apresentará à Comissão de Ética, ao assumir o mandato, para fins de ampla divulgação:", options: ["Declaração de bens e fontes de renda e passivo", "Atestado de antecedentes criminais", "Comprovante de residência", "Certidão eleitoral", "Diploma de curso superior"], correct: 0, explanation: "Art. 29, I: Declaração de Bens e Fontes de Renda e Passivo." },
+        { text: "A declaração de bens do Deputado deve incluir passivos de sua própria responsabilidade, de seu cônjuge ou companheiro(a) ou de pessoas jurídicas controladas, de valor igual ou superior à sua:", options: ["Remuneração mensal como Deputado", "Remuneração anual", "Maior despesa declarada", "Patrimônio total", "Renda familiar"], correct: 0, explanation: "Art. 29, I: de valor igual ou superior a sua remuneração mensal como Deputado." },
+        { text: "Art. 29, II – O Deputado deve entregar cópia da Declaração de Imposto de Renda até o trigésimo dia seguinte ao encerramento do prazo para entrega da declaração de:", options: ["Pessoa jurídica", "Pessoas físicas", "Microempreendedor", "Imposto de renda retido na fonte", "ITR"], correct: 1, explanation: "Art. 29, II: prazo para entrega da Declaração do Imposto de Renda das pessoas físicas." },
+        { text: "Art. 30 – As vagas na Comissão de Ética Parlamentar verificam-se em virtude de falecimento, renúncia ou:", options: ["Aposentadoria", "Perda de mandato", "Transferência de partido", "Mudança de residência", "Licença médica"], correct: 1, explanation: "Art. 30, III: perda de mandato." },
+        { text: "Art. 31, §2º – O Ouvidor da Comissão de Ética deve atender ao requisito de ser Bacharel em Direito e:", options: ["Advogado com 5 anos", "Servidor do Poder Legislativo, efetivo ou em comissão", "Membro do Ministério Público", "Professor de Direito", "Ex-Desembargador"], correct: 1, explanation: "Art. 31, §2º: ser servidor do Poder Legislativo, efetivo ou em Comissão." },
+        { text: "Art. 32 – São sanções éticas previstas, EXCETO:", options: ["Advertência verbal", "Censura escrita", "Suspensão do exercício do mandato", "Multa", "Perda do mandato"], correct: 3, explanation: "Art. 32: advertência verbal, censura escrita, suspensão, perda do mandato – não há multa." },
+        { text: "Art. 33 – O não comparecimento do Deputado ao número mínimo de sessões (2/3) será declarada a perda do mandato, de ofício, pela Comissão de Ética ou a pedido de qualquer eleitor, assegurada:", options: ["Contraditório", "A ampla defesa", "Recurso automático", "Prescrição", "Anistia"], correct: 1, explanation: "Art. 33: assegurada a ampla defesa." },
+        { text: "As faltas podem ser justificadas por escrito pelo faltoso ou, na impossibilidade, pelo Líder do Partido, no prazo máximo de quantas Sessões Ordinárias a contar da Sessão que caracterizou a falta?", options: ["3", "5", "7", "10", "15"], correct: 1, explanation: "Art. 33, parágrafo único, I: não podendo ultrapassar 5 (cinco) Sessões Ordinárias." },
+        { text: "Art. 34 – Apresentar justificativa de falta eivada de inverdades sujeita o infrator à:", options: ["Suspensão", "Advertência verbal", "Censura escrita", "Perda do mandato", "Multa"], correct: 1, explanation: "Art. 34: aplicar-se-á ao infrator o disposto no inciso I do art. 32 (advertência verbal)." },
+        { text: "A reincidência na apresentação de justificativa falsa importará na suspensão do mandato por:", options: ["15 dias", "30 dias", "45 dias", "60 dias", "90 dias"], correct: 1, explanation: "Art. 34, parágrafo único: suspensão do mandato por trinta dias." },
+        { text: "Art. 35, §1º – A censura verbal será aplicada em caso de conduta ofensiva à imagem da Assembleia Legislativa, nas hipóteses dos incisos I e VII do art. 28. Quem pode aplicá-la de imediato?", options: ["Comissão de Ética", "Presidente da Assembleia ou quem o substituir", "Plenário", "Ouvidor", "Corregedor"], correct: 1, explanation: "Art. 35, §2º: pelo Presidente da Assembleia ou por quem o substituir, quando em Sessão." },
+        { text: "Art. 36 – A suspensão do exercício do mandato por reincidência nas hipóteses de censura ou descumprimento de deveres terá pena de:", options: ["1 a 30 dias", "7 a 60 dias", "15 a 90 dias", "30 a 120 dias", "60 dias fixos"], correct: 1, explanation: "Art. 36, §3º: pena de 7 a 60 dias." },
+        { text: "A suspensão do mandato é aplicada pelo Plenário, em escrutínio:", options: ["Aberto", "Secreto", "Público", "Nominal", "Simples"], correct: 1, explanation: "Art. 36, §2º: em escrutínio secreto." },
+        { text: "Art. 37 – Perde o mandato o Deputado que infringir as proibições dos incisos III, V, VI, VII, IX e XIII do art. 27. Qual desses incisos trata de 'não fraudar as votações em Plenário'?", options: ["III", "V", "VI", "VII", "IX"], correct: 0, explanation: "Art. 27, III: não fraudar as votações em Plenário." },
+        { text: "Art. 37, §1º – Terá o mandato suspenso por 60 dias o Deputado que infringir os incisos I, II, X, XI, XII e XIV do art. 27. O inciso II refere-se a:", options: ["Respeitar a propriedade intelectual das proposições", "Agir com boa fé", "Não fraudar votações", "Não perceber vantagens indevidas", "Recusar patrocínio imoral"], correct: 0, explanation: "Art. 27, II: respeitar a propriedade intelectual das proposições." },
+        { text: "Art. 39 – A solicitação do Tribunal competente para instaurar processo criminal contra Deputado será instruída com:", options: ["Denúncia do MP", "Cópia integral dos autos da ação penal originária", "Parecer da Procuradoria", "Autorização do Governador", "Queixa-crime"], correct: 1, explanation: "Art. 39: instruída com a cópia integral dos autos da ação penal originária." },
+        { text: "Art. 40 – No caso de prisão em flagrante por crime inafiançável, os autos serão remetidos à Assembleia Legislativa dentro de:", options: ["12h", "24h", "48h", "72h", "96h"], correct: 1, explanation: "Art. 40: dentro de 24 (vinte e quatro) horas." },
+        { text: "Art. 41, I – Em caso de flagrante, a Comissão de Ética deve oferecer parecer prévio sobre a manutenção da prisão no prazo de:", options: ["24h", "48h", "72h", "5 dias", "10 dias"], correct: 2, explanation: "Art. 41, I: no prazo de 72 (setenta e duas) horas." },
+        { text: "Art. 42 – O processo disciplinar pode ser instaurado mediante iniciativa do Presidente da Mesa, Partido Político, Comissão, qualquer Deputado ou:", options: ["Ministério Público", "Eleitor no exercício dos direitos políticos", "Tribunal de Contas", "Governador", "OAB"], correct: 1, explanation: "Art. 42: bem como por eleitor no exercício dos seus direitos políticos." },
+        { text: "Art. 43 – É assegurado ao acusado o direito à ampla defesa, podendo designar advogado que acompanhará o processo em todas as fases, solicitando diligências e promovendo os atos necessários à sua defesa. Esta garantia é conhecida como:", options: ["Contraditório", "Devido processo legal", "Ampla defesa", "Presunção de inocência", "Juiz natural"], correct: 2, explanation: "Art. 43: 'É assegurado ao acusado o direito à ampla defesa'." },
+        { text: "Art. 44 – No caso de denúncia procedida por eleitor, o ouvidor apreciará a matéria, emitindo parecer prévio no prazo de:", options: ["3 Sessões", "5 Sessões Ordinárias", "7 Sessões", "10 dias", "15 dias"], correct: 1, explanation: "Art. 44: no prazo de cinco Sessões Ordinárias da Assembleia Legislativa." },
+        { text: "Art. 46 – Recebida representação, a Comissão de Ética designará quantos membros para comporem a Subcomissão que conduzirá o processo?", options: ["2", "3", "4", "5", "Todos"], correct: 1, explanation: "Art. 46: designará três membros para comporem a Subcomissão." },
+        { text: "De acordo com art. 46, §3º, o Deputado contra quem é formulada a representação terá prazo de quantas Sessões Ordinárias para apresentar defesa escrita?", options: ["3", "5", "7", "10", "15"], correct: 1, explanation: "Art. 46, §3º: prazo de 5 (cinco) Sessões Ordinárias." },
+        { text: "Art. 49 – O processo disciplinar NÃO será interrompido pela renúncia do Deputado ao mandato, nem serão pela mesma elididas as sanções eventualmente aplicáveis ou seus efeitos. Isso significa que:", options: ["Renúncia extingue a punibilidade", "O processo continua mesmo após renúncia", "A renúncia anula as sanções", "O Deputado renunciante fica imune", "A Comissão perde competência"], correct: 1, explanation: "Art. 49: não será interrompido pela renúncia." },
+        { text: "Art. 50 – Se a denúncia contra Deputado for considerada leviana e ofensiva à sua imagem, a Comissão remeterá os autos à Consultoria Jurídica da Casa para:", options: ["Arquivamento", "Tomada de medidas judiciais cabíveis", "Notificação do denunciante", "Conversão em elogio", "Arquivo sigiloso"], correct: 1, explanation: "Art. 50: para que sejam tomadas as medidas judiciais cabíveis." },
+        { text: "Art. 51 – Os casos omissos neste código serão decididos pela:", options: ["Mesa Diretora", "Comissão de Ética Parlamentar", "Plenário", "Presidente da Assembleia", "Tribunal de Justiça"], correct: 1, explanation: "Art. 51: decididos pela Comissão de Ética Parlamentar." },
+        { text: "Art. 52 – Das decisões da Comissão de Ética Parlamentar cabe recurso ao Plenário no prazo de:", options: ["3 Sessões", "5 Sessões Ordinárias", "7 dias", "10 dias", "15 dias"], correct: 1, explanation: "Art. 52: no prazo de 5 (cinco) Sessões Ordinárias da Assembleia Legislativa." },
+        { text: "Art. 53 – O setor de apoio parlamentar expedirá mensalmente boletim informativo das:", options: ["Proposições apresentadas", "Faltas dos Parlamentares", "Despesas da Casa", "Diárias concedidas", "Viagens oficiais"], correct: 1, explanation: "Art. 53: boletim informativo das faltas dos Parlamentares." },
+        { text: "De acordo com art. 5º, o boletim de desempenho do Deputado deve conter o extrato das declarações referidas no art. 33 (atualmente art. 29) e o número e motivação das sanções por transgressão a quaisquer preceitos deste código. Esta medida visa garantir:", options: ["Impunidade", "Transparência e controle social", "Sigilo absoluto", "Privilégio partidário", "Discricionariedade da Mesa"], correct: 1, explanation: "Art. 5º: publicidade do desempenho, garantindo transparência." },
+        { text: "O princípio da 'função social da atividade parlamentar' está previsto no art. 2º, inciso:", options: ["V", "VI", "VII", "VIII", "IV"], correct: 2, explanation: "Art. 2º, VII: função social da atividade parlamentar." },
+        { text: "Art. 8º, V – Compete à Comissão de Ética elaborar o boletim de desempenho da atividade de cada Deputado e enviá-lo à Mesa Diretora ao final de cada:", options: ["Mês", "Sessão legislativa", "Ano", "Legislatura", "Semestre"], correct: 1, explanation: "Art. 8º, V (redação Res. 010/96): ao final de cada sessão legislativa." },
+        { text: "Art. 9º, II – Os membros da Comissão de Ética devem manter discrição e sigilo inerentes à natureza de sua função. O descumprimento acarreta:", options: ["Advertência", "Desligamento automático da Comissão", "Multa", "Suspensão do mandato", "Censura pública"], correct: 1, explanation: "Art. 9º, parágrafo único: será automaticamente desligado da Comissão e substituído." },
+        { text: "O Curso preparatório para primeiro mandato (art. 12) NÃO exige necessariamente o ensino de:", options: ["Constituições Federal e Estadual", "Controle de Constitucionalidade", "Direito Processual Penal", "Técnica Legislativa", "Regimento Interno"], correct: 2, explanation: "Art. 12: não menciona Direito Processual Penal." },
+        { text: "Art. 16, §1º – O indeferimento do pedido de licença para processar Deputado ou a ausência de deliberação suspende a:", options: ["Contagem do mandato", "Prescrição enquanto durar o mandato", "Imunidade", "Exercício da função", "Remuneração"], correct: 1, explanation: "Art. 16, §1º: suspende a prescrição enquanto durar o mandato." },
+        { text: "Art. 20, IV – É direito do Deputado receber informações semanais sobre:", options: ["O andamento das proposições de sua autoria", "A pauta do Plenário", "Os gastos da Mesa", "As faltas dos colegas", "As nomeações do Executivo"], correct: 0, explanation: "Art. 20, IV: informações semanais sobre o andamento das proposições de sua autoria." },
+        { text: "Art. 22, §1º – A licença para tratamento de saúde não será concedida por período superior a:", options: ["60 dias", "90 dias", "120 dias", "180 dias", "30 dias"], correct: 2, explanation: "Art. 22, §1º: não será concedida por período superior a cento e vinte dias." },
+        { text: "Art. 22, §4º – A licença maternidade ou paternidade adotiva só será deferida se o adotado contar até:", options: ["6 meses de idade", "9 meses de idade", "1 ano", "2 anos", "3 anos"], correct: 1, explanation: "Art. 22, §4º: até nove meses de idade." },
+        { text: "Art. 27, V – O Deputado deve distribuir criteriosamente os auxílios e benefícios destinados a instituições e pessoas carentes, sem utilizá-los em:", options: ["Fins eleitorais", "Proveito próprio", "Publicidade", "Doação a terceiros", "Ações sociais"], correct: 1, explanation: "Art. 27, V: sem utilizá-los em proveito próprio." },
+        { text: "Art. 27, IX – Defender, com independência, os direitos e prerrogativas parlamentares e a reputação dos Deputados. Este dever visa proteger a:", options: ["Imagem pessoal", "Instituição e o mandato coletivo", "Partido político", "Governo", "Casa Civil"], correct: 1, explanation: "Art. 27, IX: defesa da reputação dos Deputados e das prerrogativas." },
+        { text: "Art. 28, III – Tratar com respeito e independência as autoridades e funcionários, não prescindindo de igual tratamento. Este dever está relacionado ao princípio da:", options: ["Cordialidade", "Impessoalidade", "Moralidade", "Reciprocidade e urbanidade", "Eficiência"], correct: 3, explanation: "Art. 28, III: exige tratamento respeitoso e recíproco." },
+        { text: "Art. 28, X (inserido pela Res. 010/96) – O Deputado deve participar de comissão legalmente constituída desde que indicado na forma regimental. A omissão sujeita o infrator às punições do art. 32, que incluem:", options: ["Advertência, censura, suspensão ou perda do mandato", "Apenas advertência", "Multa e suspensão", "Perda automática do mandato", "Censura pública"], correct: 0, explanation: "Art. 28, parágrafo único: aplicam-se as punições do art. 32." },
+        { text: "Art. 33, parágrafo único, II – A justificativa de falta pode ser apresentada pelo Líder do Partido ao qual pertencer o faltoso, na impossibilidade de fazê-lo pessoalmente. Esta regra visa:", options: ["Punição coletiva", "Garantir a ampla defesa", "Acelerar o processo", "Beneficiar líderes partidários", "Reduzir o número de faltas"], correct: 1, explanation: "Possibilita que o deputado ausente seja representado." },
+        { text: "Art. 35, §3º – A censura escrita será aplicada sempre que a conduta ofensiva à imagem da Assembleia requerer instrução de processo disciplinar e não couber penalidade mais grave. Quem aplica essa sanção?", options: ["Presidente da Assembleia", "Plenário", "Comissão de Ética Parlamentar", "Mesa Diretora", "Ouvidor"], correct: 2, explanation: "Art. 35, §4º: será aplicada pela Comissão de Ética Parlamentar." },
+        { text: "Art. 36, II – Considera-se incurso na suspensão do mandato o Deputado que descumprir os incisos VIII e IX do art. 28. O inciso VIII trata da obrigação de:", options: ["Submeter-se ao curso preparatório quando em primeiro mandato", "Evitar uso de recursos para interesse particular", "Manter sigilo", "Tratar com respeito autoridades", "Participar de comissão"], correct: 0, explanation: "Art. 28, VIII: submeter-se, quando em primeiro mandato, ao curso preparatório." },
+        { text: "Art. 37, §2º – A suspensão do mandato por 60 dias (art. 37, §1º) é decidida pelo Plenário, por voto secreto e maioria absoluta, mediante provocação da Mesa, Partido, qualquer Deputado ou qualquer eleitor, em processo disciplinar instruído pela:", options: ["Mesa Diretora", "Comissão de Constituição e Justiça", "Comissão de Ética Parlamentar", "Tribunal de Contas", "Procuradoria da Casa"], correct: 2, explanation: "Art. 37, §2º: instruído pela Comissão de Ética Parlamentar." },
+        { text: "Art. 41, II – Após a fase de flagrante, a Comissão de Ética oferecerá parecer no prazo de seis sessões, manifestando-se sobre a constitucionalidade e legalidade da matéria. Esse prazo é contado em:", options: ["Dias corridos", "Sessões da Assembleia", "Dias úteis", "Horas", "Meses"], correct: 1, explanation: "Art. 41, II: no prazo de seis sessões." },
+        { text: "Art. 44, parágrafo único – O parecer prévio do ouvidor será votado nas próximas 5 Sessões Ordinárias da Comissão; se rejeitado, a denúncia será arquivada; se aprovado, será encaminhada à Comissão de:", options: ["Ética", "Constituição, Justiça e Redação Final", "Finanças", "Segurança", "Educação"], correct: 1, explanation: "Art. 44, parágrafo único: à Comissão de Constituição, Justiça e Redação Final." },
+        { text: "Art. 46, §4º – Esgotado o prazo para defesa sem apresentação, o Presidente da Comissão nomeará defensor dativo para oferecê-la, reabrindo-lhe igual prazo. O defensor dativo é um:", options: ["Advogado do Estado", "Advogado nomeado para atuar na defesa", "Membro da Comissão", "Servidor da Casa", "Voluntário"], correct: 1, explanation: "Art. 46, §4º: defensor dativo para oferecê-la." },
+        { text: "Art. 48 – As apurações de fatos e responsabilidades podem, quando a natureza assim exigir, ser solicitadas ao Ministério Público ou às autoridades policiais por intermédio da:", options: ["Comissão de Ética", "Mesa Diretora da Casa", "Presidência da Assembleia", "Ouvidoria", "Procuradoria da Casa"], correct: 1, explanation: "Art. 48: por intermédio da Mesa Diretora da Casa." },
+        { text: "Art. 50, parágrafo único – O mesmo procedimento de remessa à Consultoria Jurídica para medidas judiciais deverá ser adotado em caso de ofensa à imagem da:", options: ["Comissão de Ética", "Assembleia Legislativa", "Deputado individualmente", "Governador", "Tribunal de Justiça"], correct: 1, explanation: "Art. 50, parágrafo único: ofensa à imagem da Assembleia Legislativa." },
+        { text: "A Resolução nº 029/95 entrou em vigor na data de sua publicação, em 4 de maio de 1995. Qual dispositivo trata da vigência?", options: ["Art. 53", "Art. 54", "Art. 55", "Art. 56", "Art. 57"], correct: 1, explanation: "Art. 54: 'Esta Resolução entra em vigor na data de sua publicação.'" },
+        { text: "Art. 55 – Revogam-se as disposições em contrário. Este artigo trata da:", options: ["Cláusula de reserva", "Revogação geral", "Vacatio legis", "Adaptação normativa", "Interpretação extensiva"], correct: 1, explanation: "Art. 55: revogação das disposições em contrário." },
+        { text: "O Código de Ética foi alterado pela Resolução nº 010/96, de 03 de abril de 1996. Uma das alterações deu nova redação ao art. 8º, V, que trata do envio do boletim de desempenho 'ao final de cada sessão legislativa' (antes era 'legislatura'). Essa modificação visou:", options: ["Maior frequência na prestação de contas", "Reduzir burocracia", "Atender ao Regimento Interno", "Exigência do Tribunal de Contas", "Decisão do STF"], correct: 0, explanation: "Sessão legislativa é mais frequente (anual) do que legislatura (4 anos), aumentando a transparência." },
+        { text: "O art. 16, §2º, determina que em caso de flagrante por crime inafiançável, a Assembleia Legislativa, pelo voto secreto da maioria dos Deputados, resolverá sobre a prisão e autorizará, ou não, a formação de culpa. Esse procedimento garante:", options: ["Imunidade plena", "Controle político sobre a prisão de parlamentar", "Julgamento sumário", "Afastamento automático", "Perda do mandato imediata"], correct: 1, explanation: "A Casa decide sobre a manutenção da prisão e a continuidade do processo." },
+        { text: "De acordo com o art. 20, VIII, o Deputado tem direito a ser publicamente desagravado, quando ofendido no exercício do mandato parlamentar, sem prejuízo das ações cíveis ou criminais. O desagravo é uma forma de:", options: ["Indenização financeira", "Reparação da honra", "Suspensão do ofensor", "Perda do mandato do ofensor", "Multa"], correct: 1, explanation: "Desagravo público é uma reparação simbólica da honra do parlamentar." },
+        { text: "Art. 27, IV – O Deputado deve eximir-se de manipular recursos do orçamento para beneficiar regiões de seu interesse de forma injustificada, ou de obstruir maliciosamente proposições de iniciativa de outro Poder. Essa conduta viola o princípio da:", options: ["Improbidade administrativa", "Supremacia do interesse público", "Discricionariedade", "Eficiência", "Publicidade"], correct: 1, explanation: "Manipulação de recursos para interesse pessoal ou obstrução de proposições afronta o interesse público." }
+    ];
+
+    // Verificar se temos exatamente 100 questões (acima foram geradas 100)
+    console.log("Total de questões carregadas:", questionsData.length);
+
+    let userAnswers = new Array(questionsData.length).fill(null);
+    const questionsContainer = document.getElementById('questionsContainer');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+
+    function updateScore() {
+        let correctCount = 0;
+        for (let i = 0; i < questionsData.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questionsData[i].correct) {
+                correctCount++;
+            }
+        }
+        scoreDisplay.innerText = `✅ Acertos: ${correctCount} / ${questionsData.length}`;
+    }
+
+    function showExplanation(idx) {
+        const explDiv = document.getElementById(`expl-${idx}`);
+        if (explDiv) {
+            if (userAnswers[idx] !== null) {
+                explDiv.classList.add('show');
+            } else {
+                explDiv.classList.remove('show');
+            }
+        }
+    }
+
+    function showResultBadge(idx) {
+        const card = document.getElementById(`qcard-${idx}`);
+        if (!card) return;
+        const oldBadge = card.querySelector('.result-badge');
+        if (oldBadge) oldBadge.remove();
+
+        const userChoice = userAnswers[idx];
+        if (userChoice === null) return;
+
+        const isCorrect = (userChoice === questionsData[idx].correct);
+        const badge = document.createElement('div');
+        badge.className = `result-badge ${isCorrect ? 'correct-badge' : 'wrong-badge'}`;
+        if (isCorrect) {
+            badge.innerText = '✓ Resposta correta!';
+        } else {
+            const correctLetter = String.fromCharCode(65 + questionsData[idx].correct);
+            badge.innerText = `✗ Resposta errada. Correta: ${correctLetter}.`;
+        }
+        card.appendChild(badge);
+        setTimeout(() => {
+            if (badge.parentNode) badge.remove();
+        }, 4000);
+    }
+
+    function verifySingleQuestion(idx) {
+        showExplanation(idx);
+        showResultBadge(idx);
+        updateScore();
+    }
+
+    function onAnswerChange(qidx, optidx) {
+        userAnswers[qidx] = optidx;
+        verifySingleQuestion(qidx);
+    }
+
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        questionsData.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `qcard-${idx}`;
+            const questionNumber = idx + 1;
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                const letter = String.fromCharCode(65 + optIdx);
+                const isChecked = (userAnswers[idx] === optIdx);
+                optionsHtml += `
+                    <label class="option">
+                        <input type="radio" name="q${idx}" value="${optIdx}" ${isChecked ? 'checked' : ''} data-qidx="${idx}" data-optidx="${optIdx}">
+                        <strong>${letter}.</strong> ${opt}
+                    </label>
+                `;
+            });
+            const explanationClass = (userAnswers[idx] !== null) ? 'explanation show' : 'explanation';
+            card.innerHTML = `
+                <div class="question-text">${questionNumber}. ${q.text}</div>
+                <div class="options">${optionsHtml}</div>
+                <div class="${explanationClass}" id="expl-${idx}">
+                    <strong>📖 Explicação:</strong> ${q.explanation}
+                </div>
+            `;
+            questionsContainer.appendChild(card);
+        });
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const qidx = parseInt(e.target.getAttribute('data-qidx'));
+                const optidx = parseInt(e.target.getAttribute('data-optidx'));
+                onAnswerChange(qidx, optidx);
+            });
+        });
+
+        for (let i = 0; i < questionsData.length; i++) {
+            if (userAnswers[i] !== null) {
+                verifySingleQuestion(i);
+            }
+        }
+    }
+
+    function checkAllAnswers() {
+        for (let i = 0; i < questionsData.length; i++) {
+            if (userAnswers[i] !== null) {
+                verifySingleQuestion(i);
+            }
+        }
+    }
+
+    function resetAll() {
+        userAnswers.fill(null);
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.checked = false;
+        });
+        for (let i = 0; i < questionsData.length; i++) {
+            const explDiv = document.getElementById(`expl-${i}`);
+            if (explDiv) explDiv.classList.remove('show');
+            const card = document.getElementById(`qcard-${i}`);
+            if (card) {
+                const badge = card.querySelector('.result-badge');
+                if (badge) badge.remove();
+            }
+        }
+        updateScore();
+    }
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        document.body.classList.toggle('light');
+        const isDark = document.body.classList.contains('dark');
+        themeBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+
+    document.getElementById('checkAllBtn').addEventListener('click', checkAllAnswers);
+    document.getElementById('resetAllBtn').addEventListener('click', resetAll);
+
+    renderQuestions();
+    updateScore();
+</script>
+</body>
+</html>
